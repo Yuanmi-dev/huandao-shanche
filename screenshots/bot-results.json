@@ -1,0 +1,432 @@
+{
+ "skilled": {
+  "driver": "skilled",
+  "ok": true,
+  "rows": [
+   {
+    "driver": "skilled",
+    "id": 1,
+    "ok": true,
+    "stars": 3,
+    "coins": 7,
+    "time": 17.050000000000313,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "skilled",
+    "id": 2,
+    "ok": true,
+    "stars": 3,
+    "coins": 12,
+    "time": 19.466666666666843,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "skilled",
+    "id": 3,
+    "ok": true,
+    "stars": 3,
+    "coins": 11,
+    "time": 22.683333333333326,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "skilled",
+    "id": 4,
+    "ok": true,
+    "stars": 3,
+    "coins": 10,
+    "time": 22.86666666666665,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "skilled",
+    "id": 5,
+    "ok": true,
+    "stars": 3,
+    "coins": 13,
+    "time": 22.86666666666665,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "skilled",
+    "id": 6,
+    "ok": true,
+    "stars": 3,
+    "coins": 8,
+    "time": 25.78333333333315,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "skilled",
+    "id": 7,
+    "ok": true,
+    "stars": 3,
+    "coins": 14,
+    "time": 25.499999999999833,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "skilled",
+    "id": 8,
+    "ok": true,
+    "stars": 3,
+    "coins": 12,
+    "time": 28.499999999999662,
+    "reason": "到終點了",
+    "progress": 1
+   }
+  ]
+ },
+ "late": {
+  "driver": "late",
+  "ok": false,
+  "rows": [
+   {
+    "driver": "late",
+    "id": 1,
+    "ok": true,
+    "stars": 3,
+    "coins": 7,
+    "time": 17.050000000000313,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "late",
+    "id": 2,
+    "ok": true,
+    "stars": 3,
+    "coins": 12,
+    "time": 19.466666666666843,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "late",
+    "id": 3,
+    "ok": true,
+    "stars": 3,
+    "coins": 11,
+    "time": 22.683333333333326,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "late",
+    "id": 4,
+    "ok": true,
+    "stars": 3,
+    "coins": 10,
+    "time": 22.86666666666665,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "late",
+    "id": 5,
+    "ok": true,
+    "stars": 3,
+    "coins": 13,
+    "time": 22.86666666666665,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "late",
+    "id": 6,
+    "ok": true,
+    "stars": 3,
+    "coins": 8,
+    "time": 25.78333333333315,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "late",
+    "id": 7,
+    "ok": true,
+    "stars": 3,
+    "coins": 14,
+    "time": 25.499999999999833,
+    "reason": "到終點了",
+    "progress": 1
+   },
+   {
+    "driver": "late",
+    "id": 8,
+    "ok": true,
+    "stars": 3,
+    "coins": 12,
+    "time": 28.499999999999662,
+    "reason": "到終點了",
+    "progress": 1
+   }
+  ]
+ },
+ "idle": {
+  "driver": "idle",
+  "ok": true,
+  "rows": [
+   {
+    "driver": "idle",
+    "id": 1,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.35,
+    "reason": "撞到車了",
+    "progress": 0.07918318624682438
+   },
+   {
+    "driver": "idle",
+    "id": 2,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.3666666666666667,
+    "reason": "撞到車了",
+    "progress": 0.0702227246164252
+   },
+   {
+    "driver": "idle",
+    "id": 3,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.3833333333333333,
+    "reason": "撞到車了",
+    "progress": 0.061011769474148665
+   },
+   {
+    "driver": "idle",
+    "id": 4,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.3833333333333333,
+    "reason": "撞到車了",
+    "progress": 0.06050754377680618
+   },
+   {
+    "driver": "idle",
+    "id": 5,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.3833333333333333,
+    "reason": "撞到車了",
+    "progress": 0.06051086764327969
+   },
+   {
+    "driver": "idle",
+    "id": 6,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.4,
+    "reason": "撞到車了",
+    "progress": 0.05431274097523919
+   },
+   {
+    "driver": "idle",
+    "id": 7,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.4333333333333331,
+    "reason": "撞到車了",
+    "progress": 0.05622973819618878
+   },
+   {
+    "driver": "idle",
+    "id": 8,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.4333333333333331,
+    "reason": "撞到車了",
+    "progress": 0.05030804408352019
+   }
+  ]
+ },
+ "full": {
+  "driver": "full",
+  "ok": true,
+  "rows": [
+   {
+    "driver": "full",
+    "id": 1,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 3.5333333333333257,
+    "reason": "撞到車了",
+    "progress": 0.20724488252255205
+   },
+   {
+    "driver": "full",
+    "id": 2,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.3666666666666667,
+    "reason": "撞到車了",
+    "progress": 0.0702227246164252
+   },
+   {
+    "driver": "full",
+    "id": 3,
+    "ok": false,
+    "stars": 0,
+    "coins": 1,
+    "time": 2.3999999999999964,
+    "reason": "撞到車了",
+    "progress": 0.105851744629848
+   },
+   {
+    "driver": "full",
+    "id": 4,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 3.099999999999994,
+    "reason": "撞到車了",
+    "progress": 0.13559521858416798
+   },
+   {
+    "driver": "full",
+    "id": 5,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 2.33333333333333,
+    "reason": "撞到車了",
+    "progress": 0.1020665237356522
+   },
+   {
+    "driver": "full",
+    "id": 6,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 3.0666666666666607,
+    "reason": "撞到車了",
+    "progress": 0.11897076594576234
+   },
+   {
+    "driver": "full",
+    "id": 7,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 2.28333333333333,
+    "reason": "撞到車了",
+    "progress": 0.08957528061485887
+   },
+   {
+    "driver": "full",
+    "id": 8,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.4333333333333331,
+    "reason": "撞到車了",
+    "progress": 0.05030804408352019
+   }
+  ]
+ },
+ "mash": {
+  "driver": "mash",
+  "ok": true,
+  "rows": [
+   {
+    "driver": "mash",
+    "id": 1,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.35,
+    "reason": "撞到車了",
+    "progress": 0.07918318624682438
+   },
+   {
+    "driver": "mash",
+    "id": 2,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.3666666666666667,
+    "reason": "撞到車了",
+    "progress": 0.0702227246164252
+   },
+   {
+    "driver": "mash",
+    "id": 3,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.3833333333333333,
+    "reason": "撞到車了",
+    "progress": 0.061011769474148665
+   },
+   {
+    "driver": "mash",
+    "id": 4,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.3833333333333333,
+    "reason": "撞到車了",
+    "progress": 0.06050754377680618
+   },
+   {
+    "driver": "mash",
+    "id": 5,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.3833333333333333,
+    "reason": "撞到車了",
+    "progress": 0.06051086764327969
+   },
+   {
+    "driver": "mash",
+    "id": 6,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.4,
+    "reason": "撞到車了",
+    "progress": 0.05431274097523919
+   },
+   {
+    "driver": "mash",
+    "id": 7,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.4333333333333331,
+    "reason": "撞到車了",
+    "progress": 0.05622973819618878
+   },
+   {
+    "driver": "mash",
+    "id": 8,
+    "ok": false,
+    "stars": 0,
+    "coins": 0,
+    "time": 1.4333333333333331,
+    "reason": "撞到車了",
+    "progress": 0.05030804408352019
+   }
+  ]
+ }
+}
