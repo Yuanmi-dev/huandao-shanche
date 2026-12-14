@@ -1,0 +1,452 @@
+{
+ "checks": {
+  "mobile: fresh: modes locked with 破完 8 關解鎖": {
+   "ok": true,
+   "info": "闖關之後 | 無限模式 | 破完 8 關解鎖 | 每日挑戰　12/14 | 破完 8 關解鎖"
+  },
+  "mobile: fresh: modes below levels": {
+   "ok": true,
+   "info": null
+  },
+  "mobile: compat: old save kept & modes locked": {
+   "ok": true,
+   "info": [
+    "best",
+    "muted",
+    "extra_old_field",
+    "endless",
+    "daily"
+   ]
+  },
+  "mobile: cleared: modes unlocked & shown above levels": {
+   "ok": true,
+   "info": "闖關完成，接下來玩這個 | 無限模式 | 還沒玩過，車流越來越快 | 每日挑戰　12/14 | 今天還沒玩　連續 0 天"
+  },
+  "mobile: L8 win: primary button leads to endless": {
+   "ok": true,
+   "info": "挑戰無限模式"
+  },
+  "mobile: L8 primary click starts endless": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "endless",
+    "id": "endless",
+    "t": 0.2333333333333333,
+    "s": 2.567748274221214,
+    "x": 2,
+    "coins": 0,
+    "v": 11.009272123799132,
+    "score": 2
+   }
+  },
+  "mobile: endless result sheet shows score": {
+   "ok": true,
+   "info": "撞到車了　14 分"
+  },
+  "mobile: endless: Enter restarts instantly (same mode)": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "endless",
+    "id": "endless",
+    "t": 0.11666666666666665,
+    "s": 1.283582897328279,
+    "x": 2,
+    "coins": 0,
+    "v": 11.00427847099612,
+    "score": 1
+   }
+  },
+  "mobile: ads disabled": {
+   "ok": true,
+   "info": null
+  },
+  "mobile: endless ramp: speed rises with progress": {
+   "ok": true,
+   "info": [
+    11,
+    12.17,
+    14.5,
+    18
+   ]
+  },
+  "mobile: endless ramp: free gap shrinks, blocks/trucks/blinkers rise": {
+   "ok": true,
+   "info": [
+    {
+     "v": 11,
+     "free": [
+      0.5,
+      0.8
+     ],
+     "block": [
+      1,
+      1
+     ],
+     "truck": 0,
+     "blink": 0
+    },
+    {
+     "v": 13.33,
+     "free": [
+      0.42666666666666664,
+      0.6933333333333334
+     ],
+     "block": [
+      1,
+      1
+     ],
+     "truck": 0.12,
+     "blink": 0.09
+    },
+    {
+     "v": 15.67,
+     "free": [
+      0.35333333333333333,
+      0.5866666666666667
+     ],
+     "block": [
+      2,
+      2
+     ],
+     "truck": 0.23,
+     "blink": 0.24
+    },
+    {
+     "v": 18,
+     "free": [
+      0.28,
+      0.48000000000000004
+     ],
+     "block": [
+      2,
+      3
+     ],
+     "truck": 0.35,
+     "blink": 0.4
+    }
+   ]
+  },
+  "mobile: endless best saved, not lowered by worse run, survives reload": {
+   "ok": true,
+   "info": [
+    1987,
+    1987,
+    1987,
+    "無限模式 最佳 1987 分"
+   ]
+  },
+  "mobile: note": {
+   "ok": true,
+   "info": "caps do not record (no crash); best=1987"
+  },
+  "mobile: daily seed deterministic same date (also after reload)": {
+   "ok": true,
+   "info": 150616412
+  },
+  "mobile: daily layout differs on another date (28 dates → 28 layouts)": {
+   "ok": true,
+   "info": [
+    150616412,
+    2202242941,
+    28
+   ]
+  },
+  "mobile: daily replay identical for same date, different for other date": {
+   "ok": true,
+   "info": [
+    1103,
+    1103,
+    5000
+   ]
+  },
+  "mobile: streak: 1,same-day keeps 1,2,3,gap resets to 1 (max kept 3)": {
+   "ok": true,
+   "info": {
+    "date": "2026-12-18",
+    "best": 37,
+    "last": "2026-12-18",
+    "streak": 1,
+    "maxStreak": 3,
+    "runs": 5
+   }
+  },
+  "mobile: streak display: alive next day, broken after a missed day": {
+   "ok": true,
+   "info": [
+    1,
+    0,
+    "每日挑戰　12/19 今天還沒玩　連續 1 天"
+   ]
+  },
+  "mobile: streak across month/year boundary": {
+   "ok": true,
+   "info": [
+    "2027-01-01",
+    "2027-02-28",
+    5
+   ]
+  },
+  "mobile: daily best kept over worse retries, shown on hub with date; next day starts fresh": {
+   "ok": true,
+   "info": [
+    1263,
+    1263,
+    "每日挑戰　12/14 今日最佳 1263 分　連續 1 天",
+    "每日挑戰　12/15 今天還沒玩　連續 1 天"
+   ]
+  },
+  "mobile: daily result shows today's best + streak days + date": {
+   "ok": true,
+   "info": [
+    "撞到車了　17 分",
+    "今天（12/14）最佳 1263 分，連續玩了 1 天。開了 17 公尺，金幣 0 枚。"
+   ]
+  },
+  "mobile: daily: retry button restarts instantly": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "daily",
+    "id": "daily",
+    "t": 0.11666666666666665,
+    "s": 1.4877789353045503,
+    "x": 2,
+    "coins": 0,
+    "v": 12.754781997132572,
+    "score": 1
+   }
+  },
+  "mobile: 0 console errors": {
+   "ok": true,
+   "info": []
+  },
+  "desktop: fresh: modes locked with 破完 8 關解鎖": {
+   "ok": true,
+   "info": "闖關之後 | 無限模式 | 破完 8 關解鎖 | 每日挑戰　12/14 | 破完 8 關解鎖"
+  },
+  "desktop: fresh: modes below levels": {
+   "ok": true,
+   "info": null
+  },
+  "desktop: compat: old save kept & modes locked": {
+   "ok": true,
+   "info": [
+    "best",
+    "muted",
+    "extra_old_field",
+    "endless",
+    "daily"
+   ]
+  },
+  "desktop: cleared: modes unlocked & shown above levels": {
+   "ok": true,
+   "info": "闖關完成，接下來玩這個 | 無限模式 | 還沒玩過，車流越來越快 | 每日挑戰　12/14 | 今天還沒玩　連續 0 天"
+  },
+  "desktop: L8 win: primary button leads to endless": {
+   "ok": true,
+   "info": "挑戰無限模式"
+  },
+  "desktop: L8 primary click starts endless": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "endless",
+    "id": "endless",
+    "t": 0.15,
+    "s": 1.6504278424788552,
+    "x": 2,
+    "coins": 0,
+    "v": 11.005704997767191,
+    "score": 1
+   }
+  },
+  "desktop: endless result sheet shows score": {
+   "ok": true,
+   "info": "撞到車了　14 分"
+  },
+  "desktop: endless: Enter restarts instantly (same mode)": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "endless",
+    "id": "endless",
+    "t": 0.11666666666666665,
+    "s": 1.283582897328279,
+    "x": 2,
+    "coins": 0,
+    "v": 11.00427847099612,
+    "score": 1
+   }
+  },
+  "desktop: ads disabled": {
+   "ok": true,
+   "info": null
+  },
+  "desktop: endless ramp: speed rises with progress": {
+   "ok": true,
+   "info": [
+    11,
+    12.17,
+    14.5,
+    18
+   ]
+  },
+  "desktop: endless ramp: free gap shrinks, blocks/trucks/blinkers rise": {
+   "ok": true,
+   "info": [
+    {
+     "v": 11,
+     "free": [
+      0.5,
+      0.8
+     ],
+     "block": [
+      1,
+      1
+     ],
+     "truck": 0,
+     "blink": 0
+    },
+    {
+     "v": 13.33,
+     "free": [
+      0.42666666666666664,
+      0.6933333333333334
+     ],
+     "block": [
+      1,
+      1
+     ],
+     "truck": 0.12,
+     "blink": 0.09
+    },
+    {
+     "v": 15.67,
+     "free": [
+      0.35333333333333333,
+      0.5866666666666667
+     ],
+     "block": [
+      2,
+      2
+     ],
+     "truck": 0.23,
+     "blink": 0.24
+    },
+    {
+     "v": 18,
+     "free": [
+      0.28,
+      0.48000000000000004
+     ],
+     "block": [
+      2,
+      3
+     ],
+     "truck": 0.35,
+     "blink": 0.4
+    }
+   ]
+  },
+  "desktop: endless best saved, not lowered by worse run, survives reload": {
+   "ok": true,
+   "info": [
+    1987,
+    1987,
+    1987,
+    "無限模式 最佳 1987 分"
+   ]
+  },
+  "desktop: note": {
+   "ok": true,
+   "info": "caps do not record (no crash); best=1987"
+  },
+  "desktop: daily seed deterministic same date (also after reload)": {
+   "ok": true,
+   "info": 150616412
+  },
+  "desktop: daily layout differs on another date (28 dates → 28 layouts)": {
+   "ok": true,
+   "info": [
+    150616412,
+    2202242941,
+    28
+   ]
+  },
+  "desktop: daily replay identical for same date, different for other date": {
+   "ok": true,
+   "info": [
+    1103,
+    1103,
+    5000
+   ]
+  },
+  "desktop: streak: 1,same-day keeps 1,2,3,gap resets to 1 (max kept 3)": {
+   "ok": true,
+   "info": {
+    "date": "2026-12-18",
+    "best": 37,
+    "last": "2026-12-18",
+    "streak": 1,
+    "maxStreak": 3,
+    "runs": 5
+   }
+  },
+  "desktop: streak display: alive next day, broken after a missed day": {
+   "ok": true,
+   "info": [
+    1,
+    0,
+    "每日挑戰　12/19 今天還沒玩　連續 1 天"
+   ]
+  },
+  "desktop: streak across month/year boundary": {
+   "ok": true,
+   "info": [
+    "2027-01-01",
+    "2027-02-28",
+    5
+   ]
+  },
+  "desktop: daily best kept over worse retries, shown on hub with date; next day starts fresh": {
+   "ok": true,
+   "info": [
+    1263,
+    1263,
+    "每日挑戰　12/14 今日最佳 1263 分　連續 1 天",
+    "每日挑戰　12/15 今天還沒玩　連續 1 天"
+   ]
+  },
+  "desktop: daily result shows today's best + streak days + date": {
+   "ok": true,
+   "info": [
+    "撞到車了　17 分",
+    "今天（12/14）最佳 1263 分，連續玩了 1 天。開了 17 公尺，金幣 0 枚。"
+   ]
+  },
+  "desktop: daily: retry button restarts instantly": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "daily",
+    "id": "daily",
+    "t": 0.11666666666666665,
+    "s": 1.4877789353045503,
+    "x": 2,
+    "coins": 0,
+    "v": 12.754781997132572,
+    "score": 1
+   }
+  },
+  "desktop: 0 console errors": {
+   "ok": true,
+   "info": []
+  }
+ },
+ "errors": {
+  "mobile": [],
+  "desktop": []
+ }
+}
