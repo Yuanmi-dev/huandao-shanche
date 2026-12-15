@@ -246,7 +246,7 @@
   const $ = function (id) { return document.getElementById(id); };
   const canvas = $("c"), ctx = canvas.getContext("2d");
   const el = {
-    hud: $("hud"), hudTitle: $("hudTitle"), hudSub: $("hudSub"), btnMute: $("btnMute"), btnPause: $("btnPause"),
+    hud: $("hud"), hudTitle: $("hudTitle"), hudSub: $("hudSub"), btnMute: $("btnMute"), btnPause: $("btnPause"), btnView: $("btnView"),
     hint: $("hint"), hintText: $("hintText"), sheet: $("sheet"), resTitle: $("resTitle"), resStars: $("resStars"),
     resBody: $("resBody"), btnRetry: $("btnRetry"), btnNext: $("btnNext"), btnMenu: $("btnMenu"), menu: $("menu"), levels: $("levels"), modes: $("modes"),
     heroTitle: $("heroTitle"), heroText: $("heroText"), btnStart: $("btnStart")
@@ -290,7 +290,7 @@
     t = 0; coins = 0; got = {}; result = null; crashFx = 0; paused = false;
     bot = opts.bot ? { style: opts.bot, last: -1, side: 1 } : null;
     st = "play";
-    el.menu.hidden = true; el.sheet.classList.remove("on"); el.hud.hidden = false;
+    el.menu.hidden = true; el.sheet.classList.remove("on"); el.hud.hidden = false; el.btnView.hidden = false;
     el.btnPause.hidden = false; el.btnPause.textContent = "暫停";
     el.hint.hidden = false; el.hintText.textContent = level.hint;
     el.hudTitle.textContent = title;
@@ -496,7 +496,7 @@
   }
   function menu() {
     st = "menu"; bot = null;
-    el.sheet.classList.remove("on"); el.menu.hidden = false; el.hud.hidden = true; el.btnPause.hidden = true; el.hint.hidden = true;
+    el.sheet.classList.remove("on"); el.menu.hidden = false; el.hud.hidden = true; el.btnView.hidden = true; el.btnPause.hidden = true; el.hint.hidden = true;
     renderMenu();
   }
   function unlocked(id) { return id === 1 || !!(store.best[id - 1] && store.best[id - 1].stars); }
@@ -617,7 +617,153 @@
     ctx.fillStyle = color; rr(cx - w / 2, cy - h / 2, w, h * 0.22, 6); ctx.fill();
     ctx.fillStyle = ART.glassFront; rr(cx - w * 0.36, cy - h / 2 + 4, w * 0.72, h * 0.08, 3); ctx.fill();
   }
+  // ---- 車後／駕駛座視角：和考照練習 street-camera 同一套平面透視（只換畫法，不碰物理與判定）----
+  // 座標：縱向 s（往前為正）、橫向以「道」為單位（1 道 = LANE_WU 個世界單位）、z 為高度
+  const LANE_WU = 3.0;
+  const P3 = {
+    skyTop: "#83c7da", skyBottom: "#eff1ce", verge: "#b5c79d",
+    carSide: "#efb74c", carBack: "#d9983f", carTop: "#ffcf70", carBottom: "#424e50",
+    glass: "#476972", tail: "#b84a3f", tailLit: "#ffe260", plate: "#fff3d1",
+    truckBack: "#c2baa2", truckSide: "#d9d0b6", head: "#fff8dd"
+  };
+  function shade(hex, k) {
+    const n = parseInt(hex.slice(1), 16), r = Math.round(((n >> 16) & 255) * k), g = Math.round(((n >> 8) & 255) * k), b = Math.round((n & 255) * k);
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+  function drawPerspective(cockpit) {
+    const N = level.lanes, g = ctx.createLinearGradient(0, 0, 0, H * 0.47);
+    const behind = cockpit ? -0.4 : 6.6, height = cockpit ? 0.95 : 2.35;
+    const lens = Math.min(W * 0.86, H * (cockpit ? 0.97 : 1.12)), horizon = H * (cockpit ? 0.47 : 0.34);
+    g.addColorStop(0, P3.skyTop); g.addColorStop(1, P3.skyBottom);
+    ctx.fillStyle = ART.ground; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, horizon);
+    ctx.fillStyle = P3.verge; ctx.fillRect(0, horizon, W, H - horizon);
+    const camX = car.x + 0.5, camS = car.s - behind;
+    function proj(p) {
+      const d = p[0] - camS;
+      return [W / 2 + lens * ((p[1] - camX) * LANE_WU) / d, horizon + lens * (height - (p[2] || 0)) / d, d];
+    }
+    function poly(pts, color) {
+      const out = [];
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i], q = pts[(i + 1) % pts.length];
+        const dp = p[0] - camS, dq = q[0] - camS;
+        if (dp >= 0.6) out.push(p);
+        if ((dp >= 0.6) !== (dq >= 0.6)) {
+          const k = (0.6 - dp) / (dq - dp);
+          out.push([0.6 + camS, p[1] + (q[1] - p[1]) * k, (p[2] || 0) + ((q[2] || 0) - (p[2] || 0)) * k]);
+        }
+      }
+      if (out.length < 3) return;
+      ctx.beginPath();
+      out.forEach(function (p, i) { const s = proj(p); if (i) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); });
+      ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+    }
+    function strip(s1, x1, s2, x2, color) { poly([[s1, x1], [s2, x1], [s2, x2], [s1, x2]], color); }
+    // 長方體：s0..s1、x0..x1、z0..z1，依鏡頭位置畫看得到的面
+    function box(s0, s1, x0, x1, z0, z1, c) {
+      const faces = [];
+      faces.push({ d: (s0 + s1) / 2, f: function () { poly([[s0, x0, z1], [s1, x0, z1], [s1, x1, z1], [s0, x1, z1]], c.top); } });
+      if (camS < s0) faces.push({ d: s0, f: function () { poly([[s0, x0, z0], [s0, x1, z0], [s0, x1, z1], [s0, x0, z1]], c.back || c.side); } });
+      if (camS > s1) faces.push({ d: s1, f: function () { poly([[s1, x0, z0], [s1, x1, z0], [s1, x1, z1], [s1, x0, z1]], c.front || c.side); } });
+      if (camX < x0) faces.push({ d: (s0 + s1) / 2 - 0.01, f: function () { poly([[s0, x0, z0], [s1, x0, z0], [s1, x0, z1], [s0, x0, z1]], c.side); } });
+      if (camX > x1) faces.push({ d: (s0 + s1) / 2 - 0.01, f: function () { poly([[s0, x1, z0], [s1, x1, z0], [s1, x1, z1], [s0, x1, z1]], c.side); } });
+      // 先畫遠的
+      faces.sort(function (a, b) { return b.d - a.d; });
+      faces.forEach(function (x) { x.f(); });
+    }
+    const far = car.s + 260;
+    // 路肩、路面
+    strip(camS, -1.2, far, 0, ART.shoulder); strip(camS, N, far, N + 1.2, ART.shoulder);
+    strip(camS, 0, far, N, ART.road);
+    for (let l = 1; l < N; l++) {
+      const start = Math.floor((camS - 44) / 44) * 44;
+      for (let s = start; s < far; s += 44) strip(s, l - 0.012, s + 22, l + 0.012, ART.dash);
+    }
+    // 終點線
+    const fin = course.finish;
+    if (isFinite(fin) && fin > camS) {
+      for (let i = 0; i < N * 4; i++) for (let j = 0; j < 2; j++) {
+        poly([[fin + j * 0.25, i / 4], [fin + (j + 1) * 0.25, i / 4], [fin + (j + 1) * 0.25, (i + 1) / 4], [fin + j * 0.25, (i + 1) / 4]], (i + j) % 2 ? ART.finishDark : ART.finishLight);
+      }
+    }
+    // 由遠到近畫物件
+    const items = [];
+    course.rows.forEach(function (r, i) {
+      // 已經整排開過去的車不畫：它們在鏡頭前很近，會變成巨大的色塊
+      if (r.d > far || r.d + r.len < Math.max(camS + 0.6, car.s - 1.0)) return;
+      if (r.coin >= 0 && !got[i]) items.push({ s: r.d + r.len * 0.5, coin: r.coin });
+      r.obs.forEach(function (o) {
+        const warn = o.blink && (r.d - (car.s + CFG.CAR_L)) / level.v < CFG.BLINK_WARN_S && obsLane(o, r) !== o.to;
+        items.push({ s: r.d + o.len, o: o, lane: obsLane(o, r), warn: warn });
+      });
+    });
+    if (!cockpit) items.push({ s: car.s + CFG.CAR_L, player: true });
+    items.sort(function (a, b) { return b.s - a.s; });
+    items.forEach(function (it) {
+      if (it.coin != null) {
+        const cx = it.coin + 0.5, pts = [];
+        for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283; pts.push([it.s, cx + Math.cos(a) * 0.15, 0.55 + Math.sin(a) * 0.45]); }
+        poly(pts, ART.coinEdge);
+        const inner = [];
+        for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283; inner.push([it.s, cx + Math.cos(a) * 0.115, 0.55 + Math.sin(a) * 0.34]); }
+        poly(inner, ART.coin);
+        return;
+      }
+      if (it.player) { drawRearCar(it.s - CFG.CAR_L, it.s, car.x + 0.5, CFG.CAR_W, ART.player, false, 0, box, poly, true); return; }
+      const o = it.o, c = pal(o.color), cx = it.lane + 0.5;
+      if (o.kind === "truck") {
+        const hw = CFG.OBS_W / 2;
+        box(it.s - o.len, it.s - o.len * 0.24, cx - hw, cx + hw, 0.1, 1.9, { top: shade(P3.truckSide, 1.06), side: P3.truckSide, back: P3.truckBack, front: P3.truckSide });
+        box(it.s - o.len * 0.24, it.s, cx - hw, cx + hw, 0.1, 1.45, { top: shade(c, 1.05), side: c, back: shade(c, 0.9), front: c });
+        if (camS < it.s - o.len) {
+          poly([[it.s - o.len, cx - hw * 0.8, 0.55], [it.s - o.len, cx - hw * 0.45, 0.55], [it.s - o.len, cx - hw * 0.45, 0.8], [it.s - o.len, cx - hw * 0.8, 0.8]], it.warn && o.to < o.lane && blinkOn() ? P3.tailLit : P3.tail);
+          poly([[it.s - o.len, cx + hw * 0.45, 0.55], [it.s - o.len, cx + hw * 0.8, 0.55], [it.s - o.len, cx + hw * 0.8, 0.8], [it.s - o.len, cx + hw * 0.45, 0.8]], it.warn && o.to > o.lane && blinkOn() ? P3.tailLit : P3.tail);
+        }
+      } else {
+        drawRearCar(it.s - o.len, it.s, cx, CFG.OBS_W, c, it.warn, o.to - o.lane, box, poly, false);
+      }
+    });
+    if (cockpit) {
+      // 駕駛座：黃色引擎蓋、深色儀表台、方向盤（同考照練習）
+      ctx.beginPath(); ctx.moveTo(0, H * 0.93); ctx.quadraticCurveTo(W * 0.5, H * 0.71, W, H * 0.93); ctx.lineTo(W, H); ctx.lineTo(0, H);
+      ctx.fillStyle = "#e6a745"; ctx.fill();
+      ctx.fillStyle = "#253d40"; ctx.fillRect(0, H * 0.92, W, H * 0.08);
+      ctx.beginPath(); ctx.arc(W * 0.34, H * 1.09, H * 0.20, Math.PI, 2 * Math.PI); ctx.strokeStyle = "#26383c"; ctx.lineWidth = H * 0.032; ctx.stroke();
+    }
+    if (st === "result" && result && !result.ok) {
+      ctx.fillStyle = "rgba(255,120,60," + Math.max(0, crashFx) * 0.5 + ")"; ctx.fillRect(0, 0, W, H);
+    }
+    if (st === "play" && t < 3 && !bot) {
+      const y = cockpit ? H * 0.62 : H * 0.55;
+      ctx.fillStyle = "rgba(255,246,222,.14)";
+      ctx.fillRect(0, y - 40, W / 2 - 2, 80); ctx.fillRect(W / 2 + 2, y - 40, W / 2, 80);
+      ctx.fillStyle = "#fff6de"; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("◀", W * 0.18, y); ctx.fillText("▶", W * 0.82, y);
+    }
+  }
+  function blinkOn() { return Math.floor(performance.now() / 160) % 2 === 0; }
+  // 從後方看的平面車：車尾、車頂、後窗、尾燈；玩家車另有白色車牌。車頭朝 +s
+  function drawRearCar(s0, s1, cx, w, color, warn, dir, box, poly, player) {
+    const L = s1 - s0, hw = w / 2, camBehind = true;
+    const side = player ? P3.carSide : color, back = player ? P3.carBack : shade(color, 0.9), top = player ? P3.carTop : shade(color, 1.06);
+    box(s0, s1, cx - hw, cx + hw, 0.08, 0.62, { top: side, side: side, back: back, front: side });
+    box(s0 + L * 0.24, s1 - L * 0.2, cx - hw * 0.84, cx + hw * 0.84, 0.62, 1.12, { top: top, side: P3.glass, back: P3.glass, front: P3.glass });
+    // 車尾細節（鏡頭在後方才看得到）
+    const bs = s0 - 0.01;
+    poly([[bs, cx - hw * 0.86, 0.3], [bs, cx - hw * 0.5, 0.3], [bs, cx - hw * 0.5, 0.5], [bs, cx - hw * 0.86, 0.5]], warn && dir < 0 && blinkOn() ? P3.tailLit : P3.tail);
+    poly([[bs, cx + hw * 0.5, 0.3], [bs, cx + hw * 0.86, 0.3], [bs, cx + hw * 0.86, 0.5], [bs, cx + hw * 0.5, 0.5]], warn && dir > 0 && blinkOn() ? P3.tailLit : P3.tail);
+    if (player) poly([[bs, cx - hw * 0.26, 0.26], [bs, cx + hw * 0.26, 0.26], [bs, cx + hw * 0.26, 0.42], [bs, cx - hw * 0.26, 0.42]], P3.plate);
+  }
+  // 視角：和考照練習一樣三段循環 俯視 → 車後 → 駕駛座（按 C 或按鈕），不存偏好；只影響畫法
+  const VIEW_NAMES = ["俯視", "車後", "駕駛座"];
+  let view = 0;
+  function cycleView() {
+    view = (view + 1) % VIEW_NAMES.length;
+    el.btnView.textContent = "視角：" + VIEW_NAMES[view];
+  }
   function draw() {
+    if (view && course && car) { drawPerspective(view === 2); return; }
     ctx.fillStyle = ART.ground; ctx.fillRect(0, 0, W, H);
     if (!course) return;
     const N = level.lanes;
@@ -695,10 +841,13 @@
     if (e.repeat) return;
     if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") press(-1);
     else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") press(1);
+    else if ((e.key === "c" || e.key === "C") && st !== "menu" && !el.hud.hidden) cycleView();
     else if ((e.key === "Enter" || e.key === " ") && st === "result" && el.sheet.classList.contains("on") && actPri) actPri();
   });
   el.btnMute.textContent = muted ? "聲音 關" : "聲音 開";
   el.btnMute.addEventListener("click", function () { muted = !muted; store.muted = muted; save(); el.btnMute.textContent = muted ? "聲音 關" : "聲音 開"; });
+  el.btnView.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+  el.btnView.addEventListener("click", function (e) { e.stopPropagation(); cycleView(); el.btnView.blur(); });
   el.btnPause.addEventListener("click", function () { if (st !== "play") return; paused = !paused; el.btnPause.textContent = paused ? "繼續" : "暫停"; });
   el.btnRetry.addEventListener("click", function () { unlock(); if (actPri) actPri(); });
   el.btnNext.addEventListener("click", function () { unlock(); if (actSec) actSec(); });
@@ -749,7 +898,7 @@
     LEVELS: LEVELS.map(function (L) { const c = COURSES[L.id]; return { id: L.id, name: L.name, lanes: L.lanes, v: L.v, finishSec: +(c.finish / L.v).toFixed(1), maxCoins: c.maxCoins, star3: c.star3 }; }),
     startLevel: startLevel, beatLevel: beatLevel, beatAll: beatAll, press: press,
     startEndless: function (o) { startRun("endless", o); }, startDaily: function (o) { startRun("daily", o); },
-    showResult: showResult, beatRun: beatRun, setToday: function (d) { todayOverride = d || null; renderModes(); }, today: todayStr,
+    showResult: showResult, setView: function (v) { view = v; el.btnView.textContent = "視角：" + VIEW_NAMES[view]; }, beatRun: beatRun, setToday: function (d) { todayOverride = d || null; renderModes(); }, today: todayStr,
     dailyHash: dailyHash, profileAt: function (d, kind) { const P = (kind === "daily" ? profileFor(0.25, 1400) : profileFor(0, 1800))(d); return P; },
     streakAfterPlay: streakAfterPlay, streakShown: streakShown, dayShift: dayShift, modesOpen: modesOpen, store: function () { return JSON.parse(JSON.stringify(store)); },
     get: function () { return { st: st, mode: mode, id: level && level.id, t: t, s: car && car.s, x: car && car.x, coins: coins, v: level && level.v, score: car ? scoreNow() : 0 }; },

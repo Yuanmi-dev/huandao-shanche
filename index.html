@@ -88,11 +88,15 @@
   #modes button .s{font-size:14px;color:var(--muted);text-align:right}
   #modes button.go{background:#f7e3ad;border-color:var(--gold);box-shadow:0 0 0 3px rgba(222,172,80,.3)}
   #legal{order:5;margin-top:22px;font-size:12px;color:var(--muted);line-height:1.6}
+  #hud .sub{padding-right:140px}
+  #btnView{pointer-events:auto;position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:calc(100% + 6px);border:1.5px solid var(--btn-line);border-radius:11px;padding:6px 12px;font-size:15px;min-height:44px;min-width:112px;background:var(--btn);color:var(--btn-ink)}
+  #btnView[hidden]{display:none}
+  #btnView:active{filter:brightness(.88)}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud" hidden><div class="title" id="hudTitle">換道閃車</div><span class="sub" id="hudSub"></span></div>
+<div id="hud" hidden><div class="title" id="hudTitle">換道閃車</div><span class="sub" id="hudSub"></span><button id="btnView" type="button" hidden>視角：俯視</button></div>
 <div class="btns"><button id="btnMute" type="button">聲音 開</button><button id="btnPause" type="button" hidden>暫停</button></div>
 <div id="hint" hidden><span id="hintText"></span></div>
 <div id="sheet"><div class="card">
