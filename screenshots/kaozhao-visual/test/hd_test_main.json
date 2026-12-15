@@ -1,0 +1,219 @@
+{
+ "legacy_fields": [
+  "best",
+  "daily",
+  "endless",
+  "legacyField",
+  "muted"
+ ],
+ "legacyField_kept": "keep",
+ "best8": {
+  "stars": 3,
+  "coins": 6
+ },
+ "hero": "",
+ "modes_open": true,
+ "beatAll_skilled": {
+  "ok": true,
+  "passed": 8,
+  "stars3": 8,
+  "coins": [
+   7,
+   12,
+   11,
+   10,
+   13,
+   8,
+   14,
+   12
+  ]
+ },
+ "beatAll_late": {
+  "ok": false,
+  "passed": 8,
+  "stars3": 8,
+  "coins": [
+   7,
+   12,
+   11,
+   10,
+   13,
+   8,
+   14,
+   12
+  ]
+ },
+ "beatAll_idle": {
+  "ok": true,
+  "passed": 0,
+  "stars3": 0,
+  "coins": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "beatAll_full": {
+  "ok": true,
+  "passed": 0,
+  "stars3": 0,
+  "coins": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "beatAll_mash": {
+  "ok": true,
+  "passed": 0,
+  "stars3": 0,
+  "coins": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "store_after_beatAll_fresh": null,
+ "fresh_hero": "",
+ "fresh_levels": "1　新手車道 | 未過關 | 2　雙車並行 | 未解鎖 | 3　大卡車 | 未解鎖 | 4　四線道 | 未解鎖 | 5　打方向燈 | 未解鎖 | 6　晚高峰 | 未解鎖 | 7　快速道路 | 未解鎖 | 8　終點衝刺 | 未解鎖",
+ "start_title": "第 1 關　新手車道",
+ "lane_after_key": [
+  1,
+  2
+ ],
+ "fail_sheet_shown": true,
+ "fail_sheet": "撞到車了 |  | 開到 6%。按「馬上再開」立刻重來，不用等。 |  | 馬上再開 | 關卡選單",
+ "retry_after_fail": "{\"g\":{\"st\":\"play\",\"mode\":\"level\",\"id\":3,\"t\":0.3,\"s\":3.750000000000001,\"x\":1,\"coins\":0,\"v\":12.5,\"score\":3},\"sheet\":\"\",\"title\":\"第 3 關　大卡車\"}",
+ "endless_title": "無限模式 / 分數 14　最佳 14",
+ "daily_title": "每日挑戰　12/15 / 分數 17　今日最佳 17",
+ "beatRun_endless_skilled": {
+  "driver": "skilled",
+  "crashed": true,
+  "dist": 2403,
+  "t": 160.1500000000196,
+  "coins": 91,
+  "v": 18,
+  "score": 2858,
+  "lanes": 4,
+  "rows": 194
+ },
+ "beatRun_endless_idle": {
+  "driver": "idle",
+  "crashed": true,
+  "dist": 14,
+  "t": 1.35,
+  "coins": 0,
+  "v": 11.06,
+  "score": 14,
+  "lanes": 4,
+  "rows": 13
+ },
+ "beatRun_endless_mash": {
+  "driver": "mash",
+  "crashed": true,
+  "dist": 14,
+  "t": 1.35,
+  "coins": 0,
+  "v": 11.06,
+  "score": 14,
+  "lanes": 4,
+  "rows": 12
+ },
+ "beatRun_daily_skilled": {
+  "driver": "skilled",
+  "crashed": false,
+  "dist": 3000,
+  "t": 180.85000000003606,
+  "coins": 112,
+  "v": 18,
+  "score": 3560,
+  "lanes": 3,
+  "rows": 230
+ },
+ "beatRun_daily_idle": {
+  "driver": "idle",
+  "crashed": true,
+  "dist": 17,
+  "t": 1.3833333333333333,
+  "coins": 0,
+  "v": 12.82,
+  "score": 17,
+  "lanes": 3,
+  "rows": 12
+ },
+ "beatRun_daily_mash": {
+  "driver": "mash",
+  "crashed": true,
+  "dist": 17,
+  "t": 1.3833333333333333,
+  "coins": 0,
+  "v": 12.82,
+  "score": 17,
+  "lanes": 3,
+  "rows": 12
+ },
+ "store_after_runs": "{\"best\":{\"1\":{\"stars\":3,\"coins\":6},\"2\":{\"stars\":3,\"coins\":6},\"3\":{\"stars\":3,\"coins\":6},\"4\":{\"stars\":3,\"coins\":6},\"5\":{\"stars\":3,\"coins\":6},\"6\":{\"stars\":3,\"coins\":6},\"7\":{\"stars\":3,\"coins\":6},\"8\":{\"stars\":3,\"coins\":6}},\"muted\":false,\"legacyField\":\"keep\",\"endless\":{\"best\":2858,\"bestCoins\":91,\"runs\":4},\"daily\":{\"date\":\"2026-12-15\",\"best\":17,\"last\":\"2026-12-15\",\"streak\":1,\"maxStreak\":1,\"runs\":3}}",
+ "dailyHash_2026-12-15": {
+  "hash": 2202242941,
+  "lanes": 3,
+  "rows": 43
+ },
+ "daily_run_2026-12-15": {
+  "driver": "skilled",
+  "crashed": false,
+  "dist": 3000,
+  "t": 180.85000000003606,
+  "coins": 112,
+  "v": 18,
+  "score": 3560,
+  "lanes": 3,
+  "rows": 230
+ },
+ "dailyHash_2026-12-16": {
+  "hash": 4038265193,
+  "lanes": 4,
+  "rows": 45
+ },
+ "daily_run_2026-12-16": {
+  "driver": "skilled",
+  "crashed": false,
+  "dist": 3000,
+  "t": 180.85000000003606,
+  "coins": 112,
+  "v": 18,
+  "score": 3560,
+  "lanes": 4,
+  "rows": 231
+ },
+ "endless_fail_shown": true,
+ "endless_fail_sheet": "撞到車了　14 分 |  | 最佳 2858 分。開了 14 公尺，金幣 0 枚。 |  | 馬上再開 | 回選單",
+ "endless_retry": "{\"g\":{\"st\":\"play\",\"mode\":\"endless\",\"id\":\"endless\",\"t\":0.3,\"s\":3.3018186841719834,\"x\":2,\"coins\":0,\"v\":11.012126657044009,\"score\":3},\"sheet\":\"\",\"title\":\"無限模式\"}",
+ "win_sheet": "到終點了 | ★★★ |  | 金幣 7 枚（三星要 6 枚）。 |  | 馬上再開 | 下一關 | 關卡選單",
+ "store_after_win": "{\"best\":{\"1\":{\"stars\":3,\"coins\":7}},\"endless\":{\"best\":0,\"bestCoins\":0,\"runs\":0},\"daily\":{\"date\":\"\",\"best\":0,\"last\":\"\",\"streak\":0,\"maxStreak\":0,\"runs\":0}}",
+ "after_next": "第 2 關　雙車並行",
+ "mute_persisted": "聲音 關",
+ "ads": {
+  "enabled": false,
+  "client": ""
+ },
+ "brand_check": {
+  "yuanmi": false,
+  "adsbygoogle": false
+ },
+ "errors": []
+}

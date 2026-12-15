@@ -6,58 +6,97 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#2d3540">
+<meta name="theme-color" content="#164b47">
 <meta name="description" content="換道閃車：點左半邊或右半邊換車道，閃過車流、撿金幣，開到終點。單手、每關半分鐘。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>換道閃車</title>
 <style>
-  html,body{margin:0;width:100%;height:100%;background:#1f252d;overflow:hidden;position:fixed;inset:0;
-    font-family:"PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#f4efe6;
+  /* 外觀依 docs/car-visual-spec.md（以考照練習為主） */
+  :root{
+    --paper:#f2ead7; --card:#fffdf5; --card-line:#c3c8b9; --ink:#203c36; --muted:#425d54;
+    --head:#164b47; --bar:#174d46; --gold:#deac50; --btn:#fff9e9; --btn-line:#597366; --btn-ink:#193f38; --hover:#fbe6ad;
+    --primary:#23584c; --strip:#e0ead9;
+    --coach:#fff0cb; --coach-line:#99502c; --coach-ink:#573119; --coach-shadow:#d4b88a;
+    --ground:#b7cea8; --star:#b07a12; --star-off:#cdbf9f;
+  }
+  html,body{margin:0;width:100%;height:100%;background:var(--ground);overflow:hidden;position:fixed;inset:0;
+    font-family:"PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);
     touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
   canvas{display:block;width:100%;height:100%;touch-action:none}
   button{font-family:inherit;touch-action:manipulation;color:inherit}
-  #hud{position:fixed;left:0;right:0;top:0;z-index:5;pointer-events:none;display:flex;justify-content:space-between;gap:8px;
-    padding:calc(8px + env(safe-area-inset-top,0px)) 12px 0}
+  /* 遊戲中：頂部深綠標題條＋淺綠資訊條 */
+  #hud{position:fixed;left:0;right:0;top:0;z-index:5;pointer-events:none}
   #hud[hidden]{display:none}
-  .chip{background:rgba(244,239,230,.94);color:#2b241c;border-radius:16px;padding:7px 13px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-  .chip b{display:block;font-size:15px}.chip span{font-size:12px;color:#5a4e40}
-  .btns{position:fixed;z-index:8;top:calc(8px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));display:flex;gap:8px}
-  .btns button{border:0;border-radius:16px;padding:8px 12px;font-size:14px;background:rgba(244,239,230,.94);color:#2b241c}
+  #hud .title{background:var(--bar);color:#fff;font-size:18px;font-weight:700;line-height:1.3;
+    padding:calc(9px + env(safe-area-inset-top,0px)) 176px 9px calc(16px + env(safe-area-inset-left,0px));
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hud .sub{display:block;background:var(--strip);color:var(--ink);font-size:15px;font-weight:600;
+    padding:5px calc(16px + env(safe-area-inset-right,0px)) 5px calc(16px + env(safe-area-inset-left,0px));
+    font-variant-numeric:tabular-nums;border-bottom:1px solid rgba(32,60,54,.12)}
+  .btns{position:fixed;z-index:8;top:calc(6px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));display:flex;gap:8px}
+  .btns button{border:1.5px solid var(--btn-line);border-radius:11px;padding:6px 12px;font-size:15px;min-height:36px;background:var(--btn);color:var(--btn-ink)}
+  .btns button:active{filter:brightness(.88)}
   .btns button[hidden]{display:none}
+  /* 提示：教練框 */
   #hint{position:fixed;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;text-align:center;pointer-events:none}
-  #hint span{display:inline-block;background:rgba(20,24,28,.8);border-radius:14px;padding:8px 12px;font-size:13px;line-height:1.45}
   #hint[hidden]{display:none}
-  #sheet{position:fixed;inset:0;z-index:10;display:none;align-items:flex-end;justify-content:center;background:rgba(8,10,12,.45)}
+  #hint span{position:relative;display:inline-block;max-width:100%;box-sizing:border-box;text-align:left;
+    background:var(--coach);color:var(--coach-ink);border:2px solid var(--coach-line);border-radius:14px;
+    box-shadow:0 3px 0 var(--coach-shadow);padding:8px 12px 8px 40px;font-size:15px;font-weight:650;line-height:1.4}
+  #hint span::before{content:"📣";position:absolute;left:11px;top:7px;font-size:19px}
+  /* 結果：保留底部滑出面板，換成考照練習配色 */
+  #sheet{position:fixed;inset:0;z-index:10;display:none;align-items:flex-end;justify-content:center;background:rgba(22,75,71,.42)}
   #sheet.on{display:flex}
-  .card{width:min(420px,100%);background:#f4efe6;color:#2b241c;border-radius:24px 24px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
-  .card h2{margin:0 0 6px;font-size:22px}.card p{margin:0 0 14px;font-size:14px;color:#5a4e40;line-height:1.5}
-  .stars{font-size:26px;letter-spacing:4px;margin:0 0 12px;color:#d9822b}
+  .card{width:min(420px,100%);background:var(--card);color:var(--ink);border:1px solid var(--card-line);border-bottom:0;border-radius:24px 24px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+  .card h2{margin:0 0 6px;font-size:22px;line-height:1.45}.card p{margin:0 0 14px;font-size:15px;color:var(--muted);line-height:1.5}
+  .stars{font-size:26px;letter-spacing:4px;margin:0 0 12px;color:var(--star)}
+  .stars:empty{display:none}
   .row{display:flex;gap:10px}.row+.row{margin-top:10px}
-  .card button{flex:1;border:0;border-radius:16px;padding:14px 10px;font-size:16px;font-weight:700}
-  .pri{background:#2f6fb0;color:#fff!important}.sec{background:#e6ddd0}
-  #menu{position:fixed;inset:0;z-index:9;overflow:auto;background:#1f252d;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+  .card button{flex:1;border-radius:11px;padding:13px 10px;font-size:16px;font-weight:700;text-align:center;cursor:pointer}
+  .pri{background:var(--primary);color:#fff!important;border:1.5px solid var(--primary)}
+  .sec{background:var(--btn);color:var(--btn-ink);border:1.5px solid var(--btn-line)}
+  .sec:hover,.sec:focus-visible{background:var(--hover)}
+  /* 選單：考照練習式單欄卡片 */
+  #menu{position:fixed;inset:0;z-index:9;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);touch-action:pan-y;font-size:16px;line-height:1.65}
   #menu[hidden]{display:none}
-  #menu .in{max-width:520px;margin:0 auto;display:flex;flex-direction:column}
-  #menu .in>h1{order:0}#menu .in>.lead{order:1}#levels{order:3}#modes{order:4;margin-top:18px}#modes.on{order:2;margin:0 0 18px}#legal{order:5}
-  #modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #modes .mh{grid-column:1/-1;font-size:13px;color:#c8d0d8}
-  #modes.on .mh{color:#ffd88a;font-weight:700}
-  #modes button{border:0;border-radius:16px;padding:14px 12px;background:#f4efe6;color:#2b241c;text-align:left}
-  #modes button[disabled]{opacity:.42}
-  #modes button.go{background:#ffcf5a;box-shadow:0 0 0 3px rgba(255,207,90,.35)}
-  #modes .n{font-weight:800;font-size:16px;display:block}#modes .s{display:block;font-size:12px;color:#5a4e40;margin-top:4px;line-height:1.4}
-  #menu h1{margin:8px 0 4px;font-size:30px}
-  #menu .lead{margin:0 0 16px;color:#c8d0d8;font-size:14px;line-height:1.55}
-  #levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  #levels button{border:0;border-radius:16px;padding:14px 8px;background:#f4efe6;color:#2b241c;text-align:left}
-  #levels button[disabled]{opacity:.42}
-  #levels .n{font-weight:800;font-size:16px;display:block}#levels .s{display:block;font-size:12px;color:#5a4e40;margin-top:4px}
-  #legal{margin-top:22px;font-size:11px;color:#8d99a6;line-height:1.6}
+  #menu .in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;
+    padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(64px + env(safe-area-inset-bottom,0px))}
+  #menu header{order:0;background:var(--head);color:#fff;border-radius:18px;padding:20px 24px;border-bottom:5px solid var(--gold)}
+  #menu h1{margin:6px 0 2px;font-size:clamp(24px,6vw,40px);line-height:1.3;letter-spacing:.02em}
+  #menu .lead{margin:0;color:#e4efe9;font-size:16px;line-height:1.6}
+  #menu article{background:var(--card);border:1px solid var(--card-line);border-radius:15px;padding:clamp(15px,3vw,26px);margin:14px 0 0}
+  #menu article h2{font-size:22px;line-height:1.45;margin:.2em 0 .45em}
+  #menu article p{margin:.4em 0 .6em}
+  #hero{order:1}
+  #hero .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  #hero .cta{font-size:18px;font-weight:700;padding:13px 22px;border-radius:13px;background:var(--primary);color:#fff;
+    border:1.5px solid var(--primary);box-shadow:0 3px 0 #163f36;cursor:pointer}
+  #hero .cta:active{transform:translateY(2px);box-shadow:0 1px 0 #163f36}
+  #levelsCard{order:3}
+  #levels{display:grid;gap:9px;margin:10px 0 0}
+  #levels button,#modes button{margin:0;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    color:var(--btn-ink);background:var(--btn);border:1.5px solid var(--btn-line);padding:10px 15px;border-radius:11px;
+    cursor:pointer;text-align:left;font-size:16px}
+  #levels button:hover,#levels button:focus-visible,#modes button:hover,#modes button:focus-visible{background:var(--hover)}
+  #levels button[disabled],#modes button[disabled]{cursor:default;opacity:.65}
+  #levels .n,#modes .n{font-weight:600}
+  #levels .s{font-size:14px;color:var(--muted);white-space:nowrap}
+  #levels .s .off{color:var(--star-off)}
+  #modes{order:4;margin-top:14px}
+  #modes.on{order:2}
+  #modes .choices{display:grid;gap:9px;margin:10px 0 0}
+  #modes button .s{font-size:14px;color:var(--muted);text-align:right}
+  #modes button.go{background:#f7e3ad;border-color:var(--gold);box-shadow:0 0 0 3px rgba(222,172,80,.3)}
+  #legal{order:5;margin-top:22px;font-size:12px;color:var(--muted);line-height:1.6}
+  #hud .sub{padding-right:140px}
+  #btnView{pointer-events:auto;position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:calc(100% + 6px);border:1.5px solid var(--btn-line);border-radius:11px;padding:6px 12px;font-size:15px;min-height:44px;min-width:112px;background:var(--btn);color:var(--btn-ink)}
+  #btnView[hidden]{display:none}
+  #btnView:active{filter:brightness(.88)}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud" hidden><div class="chip"><b id="hudTitle">換道閃車</b><span id="hudSub"></span></div></div>
+<div id="hud" hidden><div class="title" id="hudTitle">換道閃車</div><span class="sub" id="hudSub"></span><button id="btnView" type="button" hidden>視角：車後</button></div>
 <div class="btns"><button id="btnMute" type="button">聲音 開</button><button id="btnPause" type="button" hidden>暫停</button></div>
 <div id="hint" hidden><span id="hintText"></span></div>
 <div id="sheet"><div class="card">
@@ -66,10 +105,21 @@
   <div class="row"><button class="sec" id="btnMenu" type="button">關卡選單</button></div>
 </div></div>
 <div id="menu"><div class="in">
-  <h1>換道閃車</h1>
-  <p class="lead">點畫面左半邊往左換一道，點右半邊往右換一道。閃過車流、撿金幣，開到終點旗就過關。打方向燈的車會先閃燈再切過來，看清楚再閃。撞到就重來，沒有廣告要等。</p>
-  <div id="levels"></div>
-  <div id="modes"></div>
+  <header>
+    <h1>換道閃車</h1>
+    <p class="lead">點畫面左半邊往左換一道，點右半邊往右換一道。閃過車流、撿金幣，開到終點旗就過關。</p>
+  </header>
+  <article id="hero">
+    <h2 id="heroTitle">怎麼玩</h2>
+    <p id="heroText"></p>
+    <p>打方向燈的車會先閃燈再切過來，看清楚再閃。撞到就重來，沒有廣告要等。</p>
+    <div class="row"><button class="cta" id="btnStart" type="button">開始第 1 關</button></div>
+  </article>
+  <article id="levelsCard">
+    <h2>選擇關卡</h2>
+    <div id="levels"></div>
+  </article>
+  <article id="modes"></article>
   <p id="legal">玩咖 WANT CAR<br>聯絡：hanfourhuang@gmail.com<br>這是 GitHub Pages 示範，廣告預留但預設關閉。</p>
 </div></div>
 <script src="game.js"></script>
