@@ -726,10 +726,13 @@
     });
     if (cockpit) {
       // 駕駛座：黃色引擎蓋、深色儀表台、方向盤（同考照練習）
-      ctx.beginPath(); ctx.moveTo(0, H * 0.93); ctx.quadraticCurveTo(W * 0.5, H * 0.71, W, H * 0.93); ctx.lineTo(W, H); ctx.lineTo(0, H);
+      // 引擎蓋只留畫面底部一條，不蓋到底部的提示框（提示框底邊在畫面底部往上 18px）
+      const hoodTop = H - 16;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, hoodTop, W, H - hoodTop); ctx.clip();
+      ctx.beginPath(); ctx.moveTo(0, hoodTop + 10); ctx.quadraticCurveTo(W * 0.5, hoodTop - 6, W, hoodTop + 10); ctx.lineTo(W, H); ctx.lineTo(0, H);
       ctx.fillStyle = "#e6a745"; ctx.fill();
-      ctx.fillStyle = "#253d40"; ctx.fillRect(0, H * 0.92, W, H * 0.08);
-      ctx.beginPath(); ctx.arc(W * 0.34, H * 1.09, H * 0.20, Math.PI, 2 * Math.PI); ctx.strokeStyle = "#26383c"; ctx.lineWidth = H * 0.032; ctx.stroke();
+      ctx.restore();
     }
     if (st === "result" && result && !result.ok) {
       ctx.fillStyle = "rgba(255,120,60," + Math.max(0, crashFx) * 0.5 + ")"; ctx.fillRect(0, 0, W, H);
@@ -757,7 +760,7 @@
   }
   // 視角：和考照練習一樣三段循環 俯視 → 車後 → 駕駛座（按 C 或按鈕），不存偏好；只影響畫法
   const VIEW_NAMES = ["俯視", "車後", "駕駛座"];
-  let view = 0;
+  let view = 1; // 預設車後，和考照練習的換道練習一樣；不存偏好
   function cycleView() {
     view = (view + 1) % VIEW_NAMES.length;
     el.btnView.textContent = "視角：" + VIEW_NAMES[view];
