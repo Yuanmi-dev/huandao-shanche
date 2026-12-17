@@ -1,0 +1,46 @@
+# hd-bus: Animal-Crossing-style round little bus for 換道閃車. Z-up, front = +X
+# length ~3.4, width ~1.7, height ~2.0. Body colour = "bus_body" (tinted per NPC in Three.js)
+cream  = (0.985, 0.94, 0.80)
+roofc  = (0.99, 0.95, 0.84)
+glass  = (0.56, 0.80, 0.82)
+tire   = (0.37, 0.31, 0.29)
+hub    = (0.97, 0.90, 0.74)
+lamp   = (1.0, 0.96, 0.80)
+tail   = (0.88, 0.42, 0.36)
+body0  = (0.96, 0.66, 0.62)
+stripe = (0.99, 0.95, 0.84)
+
+body = box(3.30, 1.66, 1.66, at=(0, 0, 1.12)) | bevel(all, 0.46, segs=7)
+  | smooth(45) | mat("bus_body", color=body0, roughness=0.80)
+roof = box(2.70, 1.40, 0.30, at=(-0.05, 0, 1.86)) | bevel(all, 0.14, segs=6)
+  | smooth(45) | mat("bus_roof", color=roofc, roughness=0.84)
+# cream belt stripe hugging the body
+_sh = box(3.34, 1.70, 1.70, at=(0, 0, 1.12)) | bevel(all, 0.48, segs=7)
+belt = box(3.40, 1.76, 0.12, at=(0, 0, 0.74)) | intersect(_sh)
+  | smooth(40) | mat("bus_stripe", color=stripe, roughness=0.82)
+
+# big front windshield, rear window, side windows
+_sg = box(3.36, 1.72, 1.72, at=(0, 0, 1.12)) | bevel(all, 0.49, segs=7)
+wind = box(0.30, 1.34, 0.62, at=(1.62, 0, 1.46)) | intersect(_sg)
+  | smooth(40) | mat("bus_glass", color=glass, roughness=0.32)
+rear = box(0.30, 1.24, 0.52, at=(-1.62, 0, 1.46)) | intersect(_sg)
+  | smooth(40) | mat("bus_glass", color=glass, roughness=0.32)
+sides = union([box(0.74, 0.30, 0.54, at=(x, y, 1.46)) | intersect(_sg) for (x, y) in [(-1.00, 0.82), (-0.12, 0.82), (0.76, 0.82), (-1.00, -0.82), (-0.12, -0.82), (0.76, -0.82)]])
+  | smooth(40) | mat("bus_glass", color=glass, roughness=0.32)
+
+bumper = box(0.18, 1.40, 0.20, at=(1.62, 0, 0.46)) | bevel(all, 0.08, segs=4)
+  | smooth(45) | mat("bus_bumper", color=cream, roughness=0.80)
+bumper_r = box(0.16, 1.36, 0.18, at=(-1.62, 0, 0.46)) | bevel(all, 0.07, segs=4)
+  | smooth(45) | mat("bus_bumper", color=cream, roughness=0.80)
+
+lamps = union([sphere(0.15, segs=22) | scale(0.55, 1, 1) | move(1.66, y, 0.92) | smooth(60)
+  | mat("bus_lamp", color=lamp, roughness=0.30) for y in [0.50, -0.50]])
+tails = union([sphere(0.10, segs=18) | scale(0.5, 1, 1) | move(-1.66, y, 0.92) | smooth(60)
+  | mat("bus_tail", color=tail, roughness=0.45) for y in [0.56, -0.56]])
+
+wheels = union([cyl(0.36, 0.27, segs=26, axis="y", at=(x, y, 0.36)) | bevel(outer_rim, 0.05, segs=3) | smooth(40)
+          | mat("bus_tire", color=tire, roughness=0.88)
+          for (x, y) in [(1.00, 0.76), (1.00, -0.76), (-1.00, 0.76), (-1.00, -0.76)]])
+hubs = union([cyl(0.16, 0.30, segs=20, axis="y", at=(x, y, 0.36)) | bevel(outer_rim, 0.02, segs=2) | smooth(40)
+        | mat("bus_hub", color=hub, roughness=0.78)
+        for (x, y) in [(1.00, 0.76), (1.00, -0.76), (-1.00, 0.76), (-1.00, -0.76)]])

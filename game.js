@@ -244,7 +244,7 @@
 
   // ---------- DOM ----------
   const $ = function (id) { return document.getElementById(id); };
-  const canvas = $("c"), ctx = canvas.getContext("2d");
+  const canvas = $("c"); // 畫面由 scene3d.js（Three.js）繪製
   const el = {
     hud: $("hud"), hudTitle: $("hudTitle"), hudSub: $("hudSub"), btnMute: $("btnMute"), btnPause: $("btnPause"), btnView: $("btnView"),
     hint: $("hint"), hintText: $("hintText"), sheet: $("sheet"), resTitle: $("resTitle"), resStars: $("resStars"),
@@ -577,8 +577,7 @@
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
-    canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // 畫布尺寸由 scene3d.js 的 renderer 管理
   }
   // 其他車：4 種低彩度顏色（都不是黃色，避免和玩家車混淆）
   const PAL = ["#b08585", "#7f95ad", "#8fa07a", "#9a8fb0"];
@@ -832,7 +831,6 @@
       hud();
     } else acc = 0;
     if (crashFx > 0) crashFx = Math.max(0, crashFx - dt * 1.6);
-    if (st !== "menu") draw();
   }
 
   // ---------- 輸入：pointerdown 立即生效 ----------
@@ -896,6 +894,10 @@
     const ok = d === "skilled" ? rows.every(function (r) { return r.ok && r.stars === 3; }) : rows.every(function (r) { return !r.ok; });
     return { driver: d, ok: ok, rows: rows };
   }
+  // 給 3D 渲染層讀取的狀態（唯讀用途）
+  window.__HD_STATE__ = function () {
+    return { st: st, mode: mode, level: level, course: course, car: car, got: got, view: view, t: t, result: result, crashFx: crashFx, bot: bot, paused: paused, obsLane: obsLane };
+  };
   window.__HUANDAO__ = {
     CFG: CFG,
     LEVELS: LEVELS.map(function (L) { const c = COURSES[L.id]; return { id: L.id, name: L.name, lanes: L.lanes, v: L.v, finishSec: +(c.finish / L.v).toFixed(1), maxCoins: c.maxCoins, star3: c.star3 }; }),
