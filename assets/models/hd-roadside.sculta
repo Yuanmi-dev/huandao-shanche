@@ -1,0 +1,63 @@
+# hd-roadside: roadside props for 換道閃車 (cone, flower, fence, coin, goal flag). Z-up.
+# Each prop sits at its own x so Three.js can split them by node name prefix.
+orange = (0.98, 0.55, 0.32)
+white  = (0.99, 0.96, 0.88)
+stem   = (0.42, 0.68, 0.34)
+petal  = (0.98, 0.70, 0.78)
+petal2 = (0.99, 0.96, 0.90)
+mid    = (0.98, 0.82, 0.36)
+wood   = (0.86, 0.70, 0.50)
+woodd  = (0.74, 0.57, 0.39)
+gold   = (0.99, 0.80, 0.34)
+goldd  = (0.90, 0.64, 0.22)
+flag   = (0.96, 0.52, 0.48)
+flag2  = (0.99, 0.96, 0.88)
+
+# --- traffic cone at x=0 ---
+cone_base = box(0.52, 0.52, 0.07, at=(0, 0, 0.035)) | bevel(all, 0.03, segs=3)
+  | smooth(40) | mat("cone_base", color=orange, roughness=0.82)
+cone_body = cone(0.20, 0.045, 0.70, segs=22, z0=0.06) | smooth(40) | mat("cone_body", color=orange, roughness=0.80)
+cone_band = cone(0.145, 0.108, 0.17, segs=22, z0=0.32) | smooth(40) | mat("cone_band", color=white, roughness=0.80)
+
+# --- flower cluster at x=2 ---
+fx = 2.0
+flower_stems = union([cyl(0.022, 0.42, segs=8, at=(fx + x, y, 0.21)) for (x, y) in [(0, 0), (0.16, 0.10), (-0.15, 0.08)]])
+  | mat("flower_stem", color=stem, roughness=0.86)
+flower_leaves = union([sphere(0.09, segs=12) | scale(1.6, 0.7, 0.3) | move(fx + x, y, 0.10) for (x, y) in [(0.12, -0.06), (-0.12, -0.05)]])
+  | smooth(60) | mat("flower_stem", color=stem, roughness=0.86)
+flower_pink = union([sphere(0.075, segs=12) | scale(1, 1, 0.55) | move(fx + 0.12*cos(a), 0.12*sin(a), 0.44) for a in [0, 1.2566, 2.5133, 3.7699, 5.0265]])
+  | smooth(60) | mat("flower_pink", color=petal, roughness=0.78)
+flower_white = union([sphere(0.065, segs=12) | scale(1, 1, 0.55) | move(fx + 0.16 + 0.10*cos(a), 0.10 + 0.10*sin(a), 0.36) for a in [0.3, 1.5566, 2.8133, 4.0699, 5.3265]]
+  + [sphere(0.065, segs=12) | scale(1, 1, 0.55) | move(fx - 0.15 + 0.10*cos(a), 0.08 + 0.10*sin(a), 0.38) for a in [0.6, 1.8566, 3.1133, 4.3699, 5.6265]])
+  | smooth(60) | mat("flower_white", color=petal2, roughness=0.78)
+flower_mid = union([sphere(0.05, segs=12) | scale(1, 1, 0.7) | move(x, y, z) for (x, y, z) in [(fx, 0, 0.46), (fx + 0.16, 0.10, 0.38), (fx - 0.15, 0.08, 0.40)]])
+  | smooth(60) | mat("flower_mid", color=mid, roughness=0.74)
+
+# --- wooden picket fence segment (along X, length 2.4) at x=5.5 ---
+px = 5.5
+fence_posts = union([box(0.14, 0.14, 0.95, at=(px + x, 0, 0.475)) | bevel(all, 0.035, segs=3) for x in [-1.1, 1.1]])
+  | smooth(40) | mat("fence_post", color=woodd, roughness=0.86)
+fence_pickets = union([box(0.16, 0.07, 0.74, at=(px + x, 0, 0.40)) | bevel(all, 0.03, segs=2) for x in [-0.78, -0.39, 0, 0.39, 0.78]]
+  + [cone(0.115, 0.0, 0.12, segs=4, z0=0.77) | rot(0, 0, 45) | move(px + x, 0, 0) for x in [-0.78, -0.39, 0, 0.39, 0.78]])
+  | mat("fence_wood", color=wood, roughness=0.86)
+fence_rails = union([box(2.34, 0.06, 0.10, at=(px, 0.06, z)) | bevel(all, 0.02, segs=2) for z in [0.26, 0.62]])
+  | mat("fence_rail", color=woodd, roughness=0.86)
+
+# --- coin standing upright (faces -Y) at x=8.5 ---
+cx = 8.5
+coin_rim = cyl(0.42, 0.10, segs=28, axis="y", at=(cx, 0, 0.46)) | bevel(outer_rim, 0.03, segs=2) | smooth(40)
+  | mat("coin_rim", color=goldd, roughness=0.55)
+coin_face = cyl(0.34, 0.12, segs=28, axis="y", at=(cx, 0, 0.46)) | smooth(40)
+  | mat("coin_face", color=gold, roughness=0.50)
+coin_star = cyl(0.13, 0.135, segs=5, axis="y", at=(cx, 0, 0.46)) | rot(0, 0, 0) | smooth(30)
+  | mat("coin_mark", color=goldd, roughness=0.55)
+
+# --- goal flag at x=11 ---
+gx = 11.0
+goal_pole = cyl(0.06, 2.6, segs=14, z0=0) | move(gx, 0, 0) | smooth(40) | mat("goal_pole", color=white, roughness=0.7)
+goal_ball = sphere(0.10, segs=14) | move(gx, 0, 2.64) | smooth(60) | mat("goal_ball", color=gold, roughness=0.5)
+goal_flag = box(0.90, 0.05, 0.56, at=(gx + 0.48, 0, 2.26)) | bevel(all, 0.02, segs=2)
+  | mat("goal_flag", color=flag, roughness=0.8)
+goal_checks = union([box(0.225, 0.065, 0.14, at=(gx + 0.48 + x, 0, 2.26 + z)) for (x, z) in [(-0.3375, 0.21), (-0.1125, 0.07), (0.1125, 0.21), (0.3375, 0.07), (-0.3375, -0.07), (-0.1125, -0.21), (0.1125, -0.07), (0.3375, -0.21)]])
+  | mat("goal_check", color=flag2, roughness=0.8)
+goal_base = cyl(0.22, 0.10, segs=18, z0=0) | move(gx, 0, 0) | mat("goal_base", color=woodd, roughness=0.86)

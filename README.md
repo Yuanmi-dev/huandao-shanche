@@ -15,12 +15,12 @@
 - 8 關是教學／主線。第 8 關過關後解鎖兩個模式；在那之前，選單上兩個模式都顯示「破完 8 關解鎖」。第 8 關過關的結算畫面，主按鈕直接是「挑戰無限模式」。
 - **無限模式**：4 線道，難度由距離連續上升（速度 11→18、空檔變短、每列封道 1→3、卡車與方向燈越來越多）。分數 = 公尺數 + 金幣 × 5，最佳分數存在 localStorage；失敗後「馬上再開」，沒有廣告。
 - **每日挑戰**：用亞洲／台北日期當種子，當天所有人的路都一樣（3 或 4 線道由日期決定）。可以重來，選單與結算都會顯示今天日期與今日最佳；同時記錄連續玩了幾天（昨天有玩、今天接著玩才累計）。沒有伺服器、沒有帳號，全部存在本機。
-- 兩種模式用同一套規範路線產生車流，每一列都保證有開得到的空隙（熟練 bot 開 3000 公尺不撞）。
+- 兩種模式用同一套規範路線產生車流，每一列都保證有開得到的空隙。
 - 舊存檔（`huandaoShanche.v1`）相容：只多加 `endless`、`daily` 欄位，關卡星等不動。
 - 測試介面：`beatRun('endless'|'daily', {driver, seed, date, cap})`、`dailyHash(date)`、`setToday(date)`、`streakAfterPlay`；結果見 `screenshots/modes-test.json`。
 
 ## 架構
-- 純 HTML + Canvas + JavaScript，無外部相依，`index.html` + `game.js`。
+- HTML + Three.js（Sculta 動森風 3D 模型）+ JavaScript，`index.html` + `game.js` + `scene3d.js`，本地 `vendor/` 自足打包，無 CDN 相依。
 - 固定 60 Hz 更新，`pointerdown` 立即換道；切到背景自動暫停；音效用 Web Audio 合成。
 - 進度存在 localStorage。
 
