@@ -290,6 +290,7 @@
     t = 0; coins = 0; got = {}; result = null; crashFx = 0; paused = false;
     bot = opts.bot ? { style: opts.bot, last: -1, side: 1 } : null;
     st = "play";
+    document.body.classList.add("playing"); MapUI.hide(); pz.sheet.classList.remove("on");
     el.menu.hidden = true; el.sheet.classList.remove("on"); el.hud.hidden = false; el.btnView.hidden = false;
     el.btnPause.hidden = false; el.btnPause.textContent = "暫停";
     el.hint.hidden = false; el.hintText.textContent = level.hint;
@@ -462,7 +463,7 @@
       el.btnRetry.textContent = "馬上再開";
       actPri = function () { startRun(kind); };
       el.btnNext.hidden = true; actSec = null;
-      el.btnMenu.textContent = "回選單";
+      el.btnMenu.textContent = "返回地圖";
       maybeAd("result");
       return;
     }
@@ -472,7 +473,7 @@
       ? "金幣 " + result.coins + " 枚（三星要 " + course.star3 + " 枚）。"
       : "開到 " + Math.round(result.progress * 100) + "%。按「馬上再開」立刻重來，不用等。";
     const id = level.id;
-    el.btnMenu.textContent = "關卡選單";
+    el.btnMenu.textContent = "返回地圖";
     if (result.ok && id === LEVELS.length) {
       // 破完最後一關：下一步只有一個——去無限模式
       el.resBody.textContent += "　無限模式和每日挑戰解鎖了！";
@@ -495,82 +496,30 @@
     return true;
   }
   function menu() {
-    st = "menu"; bot = null;
+    st = "menu"; bot = null; paused = false; pz.sheet.classList.remove("on"); document.body.classList.remove("playing");
     el.sheet.classList.remove("on"); el.menu.hidden = false; el.hud.hidden = true; el.btnView.hidden = true; el.btnPause.hidden = true; el.hint.hidden = true;
     renderMenu();
   }
   function unlocked(id) { return id === 1 || !!(store.best[id - 1] && store.best[id - 1].stars); }
   function modesOpen() { const b = store.best[LEVELS.length]; return !!(b && b.stars); }
-  function renderModes() {
-    const open = modesOpen(), today = todayStr();
-    el.modes.className = open ? "on" : "";
-    const dl = store.daily, shown = streakShown(dl, today), played = dl.date === today;
-    const cards = [
-      { id: "endless", title: "無限模式", sub: open ? (store.endless.best ? "最佳 " + store.endless.best + " 分" : "還沒玩過，車流越來越快") : "破完 " + LEVELS.length + " 關解鎖",
-        go: function () { startRun("endless"); } },
-      { id: "daily", title: "每日挑戰　" + today.slice(5).replace("-", "/"),
-        sub: open ? (played ? "今日最佳 " + dl.best + " 分" : "今天還沒玩") + "　連續 " + shown + " 天" : "破完 " + LEVELS.length + " 關解鎖",
-        go: function () { startRun("daily"); } }
-    ];
-    el.modes.innerHTML = '<h2>' + (open ? "闖關完成，接下來玩這個" : "闖關之後") + '</h2><div class="choices"></div>';
-    const choices = el.modes.querySelector(".choices");
-    cards.forEach(function (c, i) {
-      const b = document.createElement("button");
-      b.id = "mode-" + c.id; b.disabled = !open;
-      b.className = open && (i === 0 ? !store.endless.runs : (store.endless.runs > 0 && !played)) ? "go" : "";
-      b.innerHTML = '<span class="n">' + c.title + '</span><span class="s">' + c.sub + "</span>";
-      b.addEventListener("click", function () { unlock(); c.go(); });
-      choices.appendChild(b);
-    });
-  }
-  // 選單主卡：下一步要玩的關（第一個已解鎖但還沒過的關）
-  function nextLevelId() {
-    for (let i = 0; i < LEVELS.length; i++) {
-      const id = LEVELS[i].id, b = store.best[id];
-      if (unlocked(id) && !(b && b.stars)) return id;
-    }
-    return null;
-  }
-  function renderHero() {
-    if (!el.btnStart) return;
-    const done = LEVELS.filter(function (L) { const b = store.best[L.id]; return b && b.stars; }).length;
-    const next = nextLevelId(), last = LEVELS.length;
-    let label, go;
-    if (modesOpen()) {
-      el.heroTitle.textContent = "歡迎回來";
-      el.heroText.textContent = "已完成 " + last + " / " + last + " 關。全部關卡都完成了。";
-      label = store.endless.runs ? "無限模式" : "挑戰無限模式";
-      go = function () { startRun("endless"); };
-    } else if (done > 0) {
-      el.heroTitle.textContent = "歡迎回來";
-      el.heroText.textContent = "已完成 " + done + " / " + last + " 關。" + (next ? "下一關：" + next + "　" + LEVELS[next - 1].name + "。" : "");
-      const id = next || 1;
-      label = "接續第 " + id + " 關";
-      go = function () { startLevel(id); };
-    } else {
-      el.heroTitle.textContent = "怎麼玩";
-      el.heroText.textContent = "點畫面左半邊往左換一道，點右半邊往右換一道。閃過車流、撿金幣，開到終點旗就過關。";
-      label = "開始第 1 關";
-      go = function () { startLevel(1); };
-    }
-    el.btnStart.textContent = label;
-    el.btnStart.onclick = function () { unlock(); go(); };
-  }
-  function renderMenu() {
-    renderModes();
-    renderHero();
-    el.menu.scrollTop = 0;
-    el.levels.innerHTML = "";
-    LEVELS.forEach(function (L) {
-      const b = document.createElement("button");
-      const best = store.best[L.id];
-      b.disabled = !unlocked(L.id);
-      b.innerHTML = '<span class="n">' + (best && best.stars ? "✓　" : "") + L.id + "　" + L.name + '</span><span class="s">' +
-        (best && best.stars ? "★".repeat(best.stars) + '<span class="off">' + "☆".repeat(3 - best.stars) + "</span>" + (best.coins != null ? "　金幣 " + best.coins : "") : (b.disabled ? "未解鎖" : "未過關")) + "</span>";
-      b.addEventListener("click", function () { unlock(); startLevel(L.id); });
-      el.levels.appendChild(b);
-    });
-  }
+  // ---------- 蜿蜒關卡地圖（全系列統一介面） ----------
+  const pz = { sheet: $("pauseSheet") };
+  function renderMenu() { MapUI.show(); }
+  function renderModes() { if (st === "menu") MapUI.render(); }
+  MapUI.init({
+    unlock: unlock, tone: tone, isMuted: function () { return muted; },
+    toggleMute: function () { el.btnMute.click(); },
+    stars: function (id) { const b = store.best[id]; return b && b.stars ? b.stars : 0; },
+    unlocked: unlocked, modesOpen: modesOpen,
+    info: function (id) {
+      const L = LEVELS[id - 1], C = COURSES[id], b = store.best[id];
+      return { name: L.name, tip: L.hint,
+        goal: "目標：開到終點旗　" + L.lanes + " 線道　三星要 " + C.star3 + " 枚金幣" + (b && b.coins != null ? "（最佳 " + b.coins + " 枚）" : "") };
+    },
+    endlessSub: function () { return store.endless.best ? "最佳 " + store.endless.best + " 分" : "車流越來越快"; },
+    dailySub: function () { const dl = store.daily, today = todayStr(); return (dl.date === today ? "今日最佳 " + dl.best + " 分" : "今天還沒玩") + "　連續 " + streakShown(dl, today) + " 天"; },
+    startLevel: function (id) { startLevel(id); }, startMode: function (k) { startRun(k); }
+  });
 
   // ---------- 繪圖 ----------
   let W = 0, H = 0, dpr = 1;
@@ -846,14 +795,18 @@
     else if ((e.key === "Enter" || e.key === " ") && st === "result" && el.sheet.classList.contains("on") && actPri) actPri();
   });
   el.btnMute.textContent = muted ? "聲音 關" : "聲音 開";
-  el.btnMute.addEventListener("click", function () { muted = !muted; store.muted = muted; save(); el.btnMute.textContent = muted ? "聲音 關" : "聲音 開"; });
+  el.btnMute.addEventListener("click", function () { muted = !muted; store.muted = muted; save(); el.btnMute.textContent = muted ? "聲音 關" : "聲音 開"; MapUI.syncMute(); });
   el.btnView.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
   el.btnView.addEventListener("click", function (e) { e.stopPropagation(); cycleView(); el.btnView.blur(); });
-  el.btnPause.addEventListener("click", function () { if (st !== "play") return; paused = !paused; el.btnPause.textContent = paused ? "繼續" : "暫停"; });
+  function setPaused(v) { if (st !== "play") return; paused = v; el.btnPause.textContent = v ? "繼續" : "暫停"; pz.sheet.classList.toggle("on", v); }
+  el.btnPause.addEventListener("click", function () { setPaused(!paused); });
+  $("pzResume").addEventListener("click", function () { unlock(); setPaused(false); });
+  $("pzRetry").addEventListener("click", function () { unlock(); if (mode === "level") startLevel(level.id); else startRun(mode); });
+  $("pzMenu").addEventListener("click", function () { menu(); });
   el.btnRetry.addEventListener("click", function () { unlock(); if (actPri) actPri(); });
   el.btnNext.addEventListener("click", function () { unlock(); if (actSec) actSec(); });
   el.btnMenu.addEventListener("click", menu);
-  document.addEventListener("visibilitychange", function () { if (document.hidden && st === "play") { paused = true; el.btnPause.textContent = "繼續"; } });
+  document.addEventListener("visibilitychange", function () { if (document.hidden && st === "play") setPaused(true); });
   window.addEventListener("resize", resize);
   resize(); renderMenu(); requestAnimationFrame(loop);
 

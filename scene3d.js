@@ -493,6 +493,8 @@ function frame(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
   const S = window.__HD_STATE__ ? window.__HD_STATE__() : null;
   if (!S) return;
+  // 首頁被關卡地圖完整蓋住：載入完成後不再重繪 3D，省電也不卡手
+  if (S.st === "menu" && window.__ready) return;
   if (S.st === "menu" || !S.course || !S.car) {
     renderMenuScene(now);
   } else {
